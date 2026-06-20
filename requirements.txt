@@ -1,0 +1,6 @@
+# Runtime dependency (modern AES part). The classical ciphers, textbook RSA,
+# and hashing use only the Python standard library.
+cryptography>=42
+
+# Development tools are declared as the "dev" extra in pyproject.toml. Install
+# them with:  pip install -e ".[dev]"

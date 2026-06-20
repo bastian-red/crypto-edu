@@ -1,0 +1,38 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "crypto-edu"
+version = "0.1.0"
+description = "Educational implementations of classic and modern cryptographic algorithms."
+readme = "README.md"
+requires-python = ">=3.9"
+license = { text = "MIT" }
+keywords = ["cryptography", "education", "cipher", "rsa", "aes", "hashing"]
+# Runtime depends only on pyca/cryptography for the modern AES part. The
+# classical ciphers and textbook RSA use the standard library.
+dependencies = ["cryptography>=42"]
+
+[project.optional-dependencies]
+dev = ["pytest>=8.0", "ruff>=0.5", "mypy>=1.8"]
+
+[project.scripts]
+crypto-edu = "crypto_edu.cli:main"
+
+[tool.setuptools]
+packages = ["crypto_edu"]
+
+[tool.ruff]
+line-length = 88
+target-version = "py39"
+
+[tool.ruff.lint]
+# The code uses `from __future__ import annotations` with typing.Optional/List
+# for readability on Python 3.9, so the pyupgrade (UP) rules are not enabled.
+select = ["E", "F", "I", "B"]
+
+[tool.mypy]
+warn_redundant_casts = true
+disallow_untyped_defs = false
+ignore_missing_imports = true
