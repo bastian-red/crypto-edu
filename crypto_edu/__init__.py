@@ -3,7 +3,7 @@
 Classical ciphers (Caesar, Vigenere) and textbook RSA are implemented from
 scratch to show how they work. AES uses the reviewed ``cryptography`` library,
 and hashing wraps the standard library. None of the from-scratch code is meant
-to protect real data; see each module's docstring and the docs/ folder.
+to protect real data; see each module's docstring and the notes/ folder.
 """
 
 from __future__ import annotations

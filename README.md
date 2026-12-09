@@ -27,8 +27,8 @@ your own machines.
 - Hashing utilities over `hashlib`/`hmac`: SHA-256, SHA3-256, MD5, SHA-1, file
   hashing, HMAC, and an avalanche-effect demonstration
 - A unified `crypto-edu` command-line interface
-- Per-algorithm theory notes in [`docs/`](docs/) plus an
-  [algorithm comparison](docs/comparison.md)
+- Per-algorithm theory notes in [`notes/`](notes/) plus an
+  [algorithm comparison](notes/comparison.md)
 - Full pytest suite, ruff + mypy clean, multi-version CI
 
 ## Requirements
@@ -103,7 +103,7 @@ crypto-edu/
 │   ├── hashing.py      # hashlib / hmac wrappers and demonstrations
 │   └── cli.py          # argparse CLI, one subcommand per algorithm
 ├── tests/              # pytest suite, one file per module
-├── docs/               # theory notes per algorithm + comparison.md
+├── notes/              # theory notes per algorithm + comparison.md
 ├── main.py             # thin wrapper around crypto_edu.cli
 ├── pyproject.toml      # packaging, console script, ruff/mypy config
 ├── requirements.txt
@@ -132,12 +132,12 @@ tampering and wrong passwords), and the CLI end to end.
 Each algorithm has a short, self-contained explanation with worked examples and
 security caveats:
 
-- [Caesar cipher](docs/caesar.md)
-- [Vigenere cipher](docs/vigenere.md)
-- [RSA (simplified)](docs/rsa.md)
-- [AES (modern symmetric)](docs/aes.md)
-- [Hashing and HMAC](docs/hashing.md)
-- [Algorithm comparison](docs/comparison.md)
+- [Caesar cipher](notes/caesar.md)
+- [Vigenere cipher](notes/vigenere.md)
+- [RSA (simplified)](notes/rsa.md)
+- [AES (modern symmetric)](notes/aes.md)
+- [Hashing and HMAC](notes/hashing.md)
+- [Algorithm comparison](notes/comparison.md)
 
 ## License
 
