@@ -7,7 +7,7 @@ name = "crypto-edu"
 version = "0.1.0"
 description = "Educational implementations of classic and modern cryptographic algorithms."
 readme = "README.md"
-requires-python = ">=3.9"
+requires-python = ">=3.10"
 license = { text = "MIT" }
 keywords = ["cryptography", "education", "cipher", "rsa", "aes", "hashing"]
 # Runtime depends only on pyca/cryptography for the modern AES part. The
@@ -25,7 +25,7 @@ packages = ["crypto_edu"]
 
 [tool.ruff]
 line-length = 88
-target-version = "py39"
+target-version = "py310"
 
 [tool.ruff.lint]
 # The code uses `from __future__ import annotations` with typing.Optional/List

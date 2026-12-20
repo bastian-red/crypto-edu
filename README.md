@@ -33,7 +33,7 @@ your own machines.
 
 ## Requirements
 
-- Python 3.9 or newer
+- Python 3.10 or newer
 - [`cryptography`](https://cryptography.io/) (the only runtime dependency, used
   for the AES part)
 - `pytest` for the test suite (plus `ruff` and `mypy` via the `dev` extra)
@@ -103,6 +103,7 @@ crypto-edu/
 │   ├── hashing.py      # hashlib / hmac wrappers and demonstrations
 │   └── cli.py          # argparse CLI, one subcommand per algorithm
 ├── tests/              # pytest suite, one file per module
+├── evals/              # property evals (RSA modulus size)
 ├── notes/              # theory notes per algorithm + comparison.md
 ├── main.py             # thin wrapper around crypto_edu.cli
 ├── pyproject.toml      # packaging, console script, ruff/mypy config
@@ -126,6 +127,15 @@ pytest
 The suite covers known test vectors (e.g. `ATTACKATDAWN`/`LEMON` -> `LXFOPVEFRNHR`,
 the empty-string SHA-256 digest), round-trips, error paths (wrong RSA range, AES
 tampering and wrong passwords), and the CLI end to end.
+
+An eval checks a property that single tests can miss: RSA key generation must
+always produce a modulus of exactly the requested size (two `k`-bit primes can
+multiply to `2k - 1` bits, so short pairs are redrawn). It samples 300 key pairs
+per size and gates on 100 %:
+
+```bash
+python -m evals.rsa_modulus_size
+```
 
 ## How it works
 

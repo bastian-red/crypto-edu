@@ -42,3 +42,13 @@ def test_encryption_is_deterministic(keypair):
     # the same ciphertext. This is a teaching point, not a feature.
     public, _ = keypair
     assert rsa.encrypt("repeat", public) == rsa.encrypt("repeat", public)
+
+
+@pytest.mark.parametrize("bits", [16, 17, 32, 33, 64])
+def test_modulus_always_has_exactly_the_requested_bits(bits):
+    # Regression: two (bits/2)-bit primes can multiply to bits-1 bits, which made
+    # test_keypair_shares_modulus fail intermittently in CI (255 instead of 256).
+    for _ in range(200):
+        public, private = rsa.generate_keypair(bits=bits)
+        assert public.n.bit_length() == bits
+        assert private.n == public.n

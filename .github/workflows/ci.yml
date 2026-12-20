@@ -21,13 +21,15 @@ jobs:
         run: ruff check .
       - name: Type check (mypy)
         run: mypy crypto_edu
+      - name: Eval (RSA modulus is always the requested size)
+        run: python -m evals.rsa_modulus_size
 
   test:
     runs-on: ubuntu-latest
     strategy:
       fail-fast: false
       matrix:
-        python-version: ["3.9", "3.10", "3.11", "3.12", "3.13"]
+        python-version: ["3.10", "3.11", "3.12", "3.13"]
     steps:
       - uses: actions/checkout@v4
       - name: Set up Python ${{ matrix.python-version }}

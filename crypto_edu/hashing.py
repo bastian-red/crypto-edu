@@ -70,4 +70,4 @@ def avalanche_distance(a: str, b: str, algorithm: str = "sha256") -> int:
     """
     da = bytes.fromhex(digest(a, algorithm))
     db = bytes.fromhex(digest(b, algorithm))
-    return sum(bin(x ^ y).count("1") for x, y in zip(da, db))
+    return sum(bin(x ^ y).count("1") for x, y in zip(da, db, strict=True))

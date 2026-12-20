@@ -38,7 +38,10 @@ def generate_keypair(
 ) -> tuple[PublicKey, PrivateKey]:
     """Generate an RSA key pair with a ``bits``-bit modulus.
 
-    Each prime gets roughly ``bits / 2`` bits. The default of 512 bits is far
+    Each prime gets roughly ``bits / 2`` bits. The product of a ``k``-bit and an
+    ``m``-bit prime has either ``k + m`` or ``k + m - 1`` bits, so a pair whose
+    modulus comes out one bit short is discarded and drawn again: the modulus
+    always has exactly ``bits`` bits. The default of 512 bits is far
     below the 2048-bit minimum for real use; it is chosen so the demo runs
     quickly. Pass a larger ``bits`` to feel how key generation slows down.
     """
@@ -52,6 +55,8 @@ def generate_keypair(
         if p == q:
             continue
         n = p * q
+        if n.bit_length() != bits:
+            continue
         phi = (p - 1) * (q - 1)
         if gcd(e, phi) == 1:
             break
