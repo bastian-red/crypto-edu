@@ -1,5 +1,7 @@
 # crypto-edu
 
+[![CI](https://github.com/bastian-red/crypto-edu/actions/workflows/ci.yml/badge.svg)](https://github.com/bastian-red/crypto-edu/actions/workflows/ci.yml)
+
 Educational implementations of classic and modern cryptographic algorithms.
 Classical ciphers (Caesar, Vigenere) and textbook RSA are written from scratch to
 show exactly how they work; AES uses the reviewed `cryptography` library and the
