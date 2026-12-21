@@ -35,7 +35,7 @@ your own machines.
 
 ## Requirements
 
-- Python 3.10 or newer
+- Python 3.11 or newer
 - [`cryptography`](https://cryptography.io/) (the only runtime dependency, used
   for the AES part)
 - `pytest` for the test suite (plus `ruff` and `mypy` via the `dev` extra)
