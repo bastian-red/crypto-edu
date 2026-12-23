@@ -53,6 +53,8 @@ pip install -e ".[dev]"   # installs the package, the `crypto-edu` command, and 
 Once installed you can run either `crypto-edu ...` or `python main.py ...`; they
 are equivalent.
 
+![crypto-edu brute-forcing a Caesar shift, running an RSA round trip and warning that MD5 is broken](assets/cli.svg)
+
 ## Usage
 
 ```bash
